@@ -850,3 +850,7 @@ ts small {
 .c07 .pimg {
   aspect-ratio: 21/10;
 }
+
+/* Contact buttons in the footer */
+.end .btns.contact{margin-top:14px}
+.end{scroll-margin-top:0}
