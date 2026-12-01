@@ -76,7 +76,7 @@ window.addEventListener('scroll',function(){
 // "Contact" in the nav: go home (if needed) and scroll to the contact section
 function toContact(){var f=document.getElementById('contact');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
 document.addEventListener('click',function(e){var c=e.target.closest('[data-contact]');if(!c)return;e.preventDefault();
-  if(location.hash===''||location.hash==='#/'||location.hash==='#/home'){toContact()}else{location.hash='#/';setTimeout(toContact,900)}});
+  toContact()});
 // contact form: send through Web3Forms, fall back to a mailto draft if it fails
 document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='cf')return;e.preventDefault();
   var m=document.getElementById('fmsg'),d=new FormData(f);m.textContent='Sending...';
