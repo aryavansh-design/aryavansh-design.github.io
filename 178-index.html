@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arya Vansh, UX/UI designer</title>
+<meta name="description" content="Arya Vansh, UX/UI designer in India. Research, usability testing and UI design, shown end to end.">
+<meta name="theme-color" content="#0d0d0e">
+<script>try{var t=localStorage.getItem('av-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preload" href="92-sg.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Space Grotesk";font-weight:300 700;font-style:normal;font-display:swap;src:url(92-sg.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-style:normal;font-display:swap;src:url(93-sg-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+@font-face{font-family:"DM Mono";font-weight:400;font-style:normal;font-display:swap;src:url(94-dm400.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:500;font-style:normal;font-display:swap;src:url(95-dm500.woff2) format("woff2")}
+/* src/style.css */
+:root {
+  --bg:#0d0d0e;
+  --s1:#171718;
+  --s2:#212123;
+  --line:#2a2a2d;
+  --text:#f3f1ea;
+  --muted:#96948d;
+  --soft:#c3c1ba;
+  --lime:#d4f27c;
+  --lime-f:#141414;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html[data-theme=light] {
+  --bg:#f5f2ea;
+  --s1:#fff;
+  --s2:#ebe7dc;
+  --line:#ddd8ca;
+  --text:#121212;
+  --muted:#6f6c63;
+  --soft:#46443d;
+  --lime:#c6ea5e;
+  --lime-f:#141414;
+  --shadow:0 24px 60px rgba(60,45,10,.14);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    400 16px/1.6 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s, color .25s;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--lime);
+  color: #111;
+}
+mark,
+em {
+  background: var(--lime);
+  color: var(--lime-f);
+  padding: 0 .14em;
+  border-radius: .14em;
+  font-style: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mono,
+.eyebrow,
+.kick,
+.pn,
+small,
+.k span {
+  font-family:
+    "DM Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px clamp(18px, 4vw, 56px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.mark {
+  font: 700 19px "Space Grotesk";
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  display: block;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 25%, transparent);
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav nav a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  color: var(--soft);
+  font-size: 15px;
+  transition: .15s;
+}
+.nav nav a:hover,
+.nav nav a.on {
+  background: var(--s2);
+  color: var(--text);
+}
+.tbtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-left: 6px;
+}
+.tbtn:hover {
+  background: var(--s2);
+}
+.tbtn svg,
+.btn svg,
+.go svg,
+.back svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btns,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 99px;
+  border: 1.5px solid var(--text);
+  font: 500 15px "Space Grotesk";
+  color: var(--text);
+  transition: .18s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn.pri {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn.ghost {
+  border-color: currentColor;
+  color: var(--pf);
+}
+.hero {
+  padding: clamp(48px, 9vw, 120px) clamp(18px, 4vw, 56px) 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px 56px;
+  align-items: end;
+}
+.eyebrow {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(40px, 7.2vw, 104px)/.98 "Space Grotesk";
+  letter-spacing: -.045em;
+}
+.heroside p {
+  color: var(--muted);
+  font-size: 18px;
+  margin: 0 0 24px;
+  max-width: 430px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 clamp(18px, 4vw, 56px) 20px;
+}
+.tags span {
+  font: 400 13px "DM Mono", monospace;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+.tags.in {
+  padding: 0;
+}
+.work {
+  padding: 64px clamp(18px, 4vw, 56px) 24px;
+}
+.wh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-bottom: 28px;
+}
+.wh h2 {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 44px)/1 "Space Grotesk";
+  letter-spacing: -.035em;
+}
+.wh span {
+  color: var(--muted);
+  font: 13px "DM Mono", monospace;
+}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+.pc {
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+}
+.pc:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.c01 {
+  grid-column: span 7;
+}
+.c02 {
+  grid-column: span 5;
+}
+.c03 {
+  grid-column: span 5;
+}
+.c04 {
+  grid-column: span 7;
+}
+.c05 {
+  grid-column: span 7;
+}
+.c06 {
+  grid-column: span 5;
+}
+.pimg {
+  margin: 14px 14px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #fff;
+}
+.pimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+.pc:hover .pimg img {
+  transform: scale(1.03);
+}
+.pbody {
+  padding: 22px 26px 28px;
+  position: relative;
+}
+.pn {
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.pbody h3 {
+  margin: 8px 60px 8px 0;
+  font: 700 clamp(24px, 2.4vw, 32px)/1.08 "Space Grotesk";
+  letter-spacing: -.03em;
+}
+.pbody p {
+  margin: 0 60px 0 0;
+  opacity: .8;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.go {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pf);
+  color: var(--pc);
+  display: grid;
+  place-items: center;
+  transition: .25s;
+}
+.pc:hover .go {
+  transform: rotate(45deg);
+}
+.statement {
+  padding: 70px clamp(18px, 4vw, 56px) 40px;
+}
+.statement p {
+  margin: 0;
+  max-width: 900px;
+  font: 500 clamp(22px, 2.6vw, 34px)/1.3 "Space Grotesk";
+  letter-spacing: -.025em;
+  color: var(--soft);
+}
+.band {
+  background: var(--pc);
+  color: var(--pf);
+  padding: 40px clamp(18px, 4vw, 56px) 120px;
+  position: relative;
+}
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  opacity: .75;
+  margin-bottom: 44px;
+}
+.back:hover {
+  opacity: 1;
+}
+.kick {
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .75;
+  margin-bottom: 16px;
+}
+.band h1 {
+  margin: 0;
+  font: 700 clamp(36px, 6vw, 84px)/1 "Space Grotesk";
+  letter-spacing: -.045em;
+  max-width: 1100px;
+}
+.band h1 em {
+  background: var(--pf);
+  color: var(--pc);
+}
+.sum {
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 24px 0 28px;
+  opacity: .85;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0;
+  margin-top: 48px;
+  border-top: 1.5px solid color-mix(in srgb, var(--pf) 35%, transparent);
+}
+.facts div {
+  padding: 16px 20px 0 0;
+}
+.fac
+ts small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-bottom: 4px;
+}
+.facts span {
+  font-size: 16px;
+  font-weight: 500;
+}
+.heroimg {
+  padding: 0 clamp(18px, 4vw, 56px);
+  margin-top: -84px;
+  position: relative;
+}
+.heroimg a {
+  display: block;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.heroimg img {
+  width: 100%;
+}
+.sec {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  padding: 56px clamp(18px, 4vw, 56px) 0;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.sec:first-of-type {
+  padding-top: 80px;
+}
+.sec .k {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+.sec .k span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.sec .k b {
+  font: 700 24px/1.1 "Space Grotesk";
+  letter-spacing: -.03em;
+  display: inline-block;
+  border-bottom: 3px solid var(--pc);
+  padding-bottom: 6px;
+}
+.sec .b {
+  max-width: 760px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.sec p {
+  margin: 0 0 16px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.sec h4 {
+  margin: 28px 0 8px;
+  font: 700 19px "Space Grotesk";
+  letter-spacing: -.02em;
+}
+.sec ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.sec li {
+  margin-bottom: 8px;
+}
+.sec li::marker {
+  color: var(--pc);
+}
+.big {
+  font: 700 clamp(24px, 2.8vw, 34px)/1.18 "Space Grotesk" !important;
+  letter-spacing: -.03em;
+  color: var(--text) !important;
+  margin: 0 0 22px !important;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 22px;
+}
+.stat {
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 18px;
+  padding: 20px;
+}
+.stat b {
+  display: block;
+  font: 700 40px/1 "Space Grotesk";
+  letter-spacing: -.04em;
+}
+.stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: .85;
+}
+.quote {
+  background: var(--s1);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 18px 0;
+  color: var(--text);
+  font-size: 18px;
+  border-left: 5px solid var(--pc);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.note {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.note h5 {
+  margin: 0 0 8px;
+  font: 700 17px "Space Grotesk";
+  letter-spacing: -.02em;
+}
+.note p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  color: var(--soft);
+  margin: 0;
+}
+.steps li:before {
+  content: counter(s, decimal-leading-zero);
+  font: 13px "DM Mono", monospace;
+  color: var(--pf);
+  background: var(--pc);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  filter: saturate(1.1);
+}
+.steps b {
+  color: var(--text);
+  font-weight: 700;
+}
+.gal {
+  padding: 64px clamp(18px, 4vw, 56px) 56px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.gal h3 {
+  margin: 0 0 22px;
+  font: 700 clamp(24px, 2.6vw, 32px) "Space Grotesk";
+  letter-spacing: -.03em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.gal h3 small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.g.tall {
+  grid-template-columns: repeat(3, 1fr);
+}
+.g a {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  transition: .25s;
+  border: 1px solid var(--line);
+}
+.g a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.g img {
+  width: 100%;
+  height: auto;
+}
+.nextc {
+  display: block;
+  margin: 20px clamp(18px, 4vw, 56px) 0;
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 28px;
+  padding: 36px 34px;
+  position: relative;
+  transition: .3s;
+}
+.nextc:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.nextc small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .7;
+  margin-bottom: 8px;
+}
+.nextc b {
+  font: 700 clamp(28px, 4vw, 52px)/1.05 "Space Grotesk";
+  letter-spacing: -.04em;
+  display: block;
+  padding-right: 70px;
+}
+.nextc .go {
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: auto;
+  right: 30px;
+}
+.nextc:hover .go {
+  transform: translateY(-50%) rotate(45deg);
+}
+.hero.ab {
+  padding-bottom: 56px;
+}
+.abgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 0 clamp(18px, 4vw, 56px) 32px;
+}
+.abc {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 30px;
+}
+.abc:nth-child(1) {
+  background: var(--lime);
+  color: var(--lime-f);
+  border-color: transparent;
+}
+.abc:nth-child(1) li b {
+  color: inherit;
+}
+.abc h3 {
+  margin: 0 0 14px;
+  font: 700 26px "Space Grotesk";
+  letter-spacing: -.03em;
+}
+.abc ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+.abc p {
+  margin: 0 0 18px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.abc li b {
+  font-weight: 700;
+}
+.end {
+  margin-top: 90px;
+  padding: 56px clamp(18px, 4vw, 56px) 36px;
+  border-top: 1px solid var(--line);
+}
+.end .big {
+  margin: 0 0 22px;
+  font: 700 clamp(40px, 8vw, 112px)/.95 "Space Grotesk";
+  letter-spacing: -.05em;
+}
+.end .small {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 48px;
+  color: var(--muted);
+  font: 13px "DM Mono", monospace;
+}
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 8, .93);
+  z-index: 100;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  padding: 36px 20px;
+}
+.lb.on {
+  display: flex;
+}
+.lb img {
+  max-width: min(1400px, 100%);
+  height: auto;
+  background: #fff;
+  border-radius: 10px;
+}
+.lb button {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font: 500 14px "Space Grotesk";
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .c01,
+  .c02,
+  .c03,
+  .c04,
+  .c05,
+  .c06 {
+    grid-column: 1/-1;
+  }
+  .sec {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 40px;
+  }
+  .sec .k {
+    position: static;
+  }
+  .sec:first-of-type {
+    padding-top: 56px;
+  }
+  .grid2,
+  .abgrid {
+    grid-template-columns: 1fr;
+  }
+  .g,
+  .g.tall {
+    grid-template-columns: 1fr 1fr;
+  }
+  .band {
+    padding-bottom: 96px;
+  }
+  .heroimg {
+    margin-top: -64px;
+  }
+  .nav nav a:nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .g {
+    grid-template-columns: 1fr;
+  }
+  .g.tall {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pbody h3,
+  .pbody p {
+    margin-right: 0;
+  }
+  .go {
+    position: static;
+    margin-top: 16px;
+  }
+  .nextc b {
+    padding-right: 0;
+  }
+  .nextc .go {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.c07 {
+  grid-column: span 12;
+}
+.c07 .pimg {
+  aspect-ratio: 21/8;
+}
+@media (max-width: 900px) {
+  .c07 .pimg {
+    aspect-ratio: 16/9;
+  }
+}
+.c07 .pimg img {
+  object-position: 50% 22%;
+}
+.c07 .pimg {
+  aspect-ratio: 21/10;
+}
+/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+
+body:has(> #root > .artifact-card){background:transparent}body:has(> #root > .artifact-card)>#root{padding:0}#root>.artifact-card{border-radius:0;box-shadow:none;background:transparent}
+/* motion layer: added on top of the original design */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--lime);z-index:60;pointer-events:none}
+#view{transition:opacity .35s ease,transform .35s ease}
+#view.leaving{opacity:0;transform:translateY(10px)}
+#view.entering{opacity:0;transform:translateY(14px)}
+.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+.js [data-r].in{opacity:1;transform:none}
+.pc,.nextc,.abc,.stat,.btn,.g{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s}
+@media (hover:hover){
+ .pc:hover,.nextc:hover,.abc:hover{transform:translateY(-4px)}
+ .g:hover{transform:scale(1.012)}
+ .btn:hover{transform:translateY(-2px)}
+ .pimg img,.heroimg img,.g img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+ .pc:hover .pimg img{transform:scale(1.045)}
+}
+.pimg,.g{overflow:hidden}
+.nav{transition:transform .35s ease,background .25s,border-color .25s}
+.nav.hide{transform:translateY(-100%)}
+.tbtn{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .25s}
+.tbtn:active{transform:rotate(25deg) scale(.92)}
+.lb{animation:none}
+.lb.on{animation:lbin .25s ease both}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb.on img{animation:lbimg .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lbimg{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.hero h1,.hero .eyebrow,.hero .heroside{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .heroside{animation-delay:.24s}
+.band .kick,.band h1,.band .sum,.band .links,.facts{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.band h1{animation-delay:.08s}.band .sum{animation-delay:.16s}.band .links{animation-delay:.22s}.facts{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .js [data-r]{opacity:1;transform:none;transition:none}
+ #view,.pc,.nextc,.g,.btn,.hero *,.band *,.facts{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div id="root">
+<header class="nav"><a class="mark" href="#/"><i></i>Arya Vansh</a>
+<nav><a href="#/work">Work</a><a href="#/about">About</a><a href="https://www.behance.net/aryavansh" target="_blank" rel="noopener noreferrer">Behance</a>
+<button class="tbtn" id="theme" aria-label="Switch between dark and light theme" title="Dark / light"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button></nav></header>
+<main id="view"></main>
+<footer class="end"><p class="big">Want to see more?</p><a class="btn pri" href="https://www.behance.net/aryavansh" target="_blank" rel="noopener noreferrer">All work on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<div class="small"><span>Arya Vansh, UX/UI designer, India</span><span><a href="mailto:aryavansh000@gmail.com" target="_blank" rel="noopener noreferrer">aryavansh000@gmail.com</a> / <a href="https://www.linkedin.com/in/arya-vansh-362553378/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><span>Dark or light: the moon button, top right</span></div></footer>
+<div class="lb" id="lb"><button type="button">Close</button></div>
+</div>
+<template id="t-home"><section class="hero"><p class="eyebrow">Arya Vansh, UX/UI designer</p>
+<h1>Design that starts with research and is <mark>tested</mark> on real people.</h1>
+<div class="heroside"><p>I am a UX designer who specializes in research and usability testing. I turn what real people say and do into clear, well-tested interfaces. I am open to freelance and contract work, remote or on-site.</p>
+<div class="btns"><a class="btn pri" href="#/work">See the work</a><a class="btn" href="#/about">About me</a></div></div></section>
+<div class="tags"><span>UX research</span><span>Usability testing</span><span>Interviews and task analysis</span><span>Personas and journeys</span><span>UI design</span><span>Prototyping</span></div>
+<section class="work" id="work"><div class="wh"><h2>Selected work</h2><span>7 projects</span></div><div class="bento"><a class="pc c01" href="#/threads" style="--pc:#992b22;--pf:#f6f0ea"><div class="pimg"><img src="96-2CBCRKKK.jpg" alt="Threads cover" loading="eager"></div>
+<div class="pbody"><span class="pn">01 / Usability test</span><h3>Threads</h3><p>A moderated usability test of an adaptive-clothing shopping app, from test plan to before and after screens.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c02" href="#/solvo-homes" style="--pc:#0bae8f;--pf:#171f2a"><div class="pimg"><img src="167-UXITAA6X.jpg" alt="Solvo Homes cover" loading="eager"></div>
+<div class="pbody"><span class="pn">02 / Research to UI</span><h3>Solvo Homes</h3><p>Why premium homebuyers do not trust property platforms, and a verified, concierge-led app designed from interviews and tested concepts.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c03" href="#/crisis-response" style="--pc:#f4c20d;--pf:#141414"><div class="pimg"><img src="176-ZHZCTSK5.jpg" alt="Crisis Response and Disaster Relief cover" loading="eager"></div>
+<div class="pbody"><span class="pn">03 / Research to prototype</span><h3>Crisis Response and Disaster Relief</h3><p>Why fire safety equipment is hard to use in government schools, ending in a redesigned extinguisher prototype.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c04" href="#/task-management" style="--pc:#d4f27c;--pf:#141414"><div class="pimg"><img src="162-TFR3JTR6.jpg" alt="Task Management cover" loading="eager"></div>
+<div class="pbody"><span class="pn">04 / UX research</span><h3>Task Management</h3><p>Why students plan with WhatsApp and notes instead of planning apps, and what that says about accountability.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c05" href="#/the-face" style="--pc:#ee2f24;--pf:#fff4f0"><div class="pimg"><img src="121-DVV4773J.jpg" alt="The Face, online cover" loading="eager"></div>
+<div class="pbody"><span class="pn">05 / Branding</span><h3>The Face, online</h3><p>A style guide and web redesign concept that moves an iconic British magazine online without losing its edge.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c06" href="#/tourism" style="--pc:#d9d4ff;--pf:#17123f"><div class="pimg"><img src="98-3GEDXXYM.jpg" alt="Aro, a route out cover" loading="eager"></div>
+<div class="pbody"><span class="pn">06 / Product concept</span><h3>Aro, a route out</h3><p>An interest-based travel planning app for people who have the plans but not the company.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a><a class="pc c07" href="#/kaunsumerism" style="--pc:#ece9e4;--pf:#111111"><div class="pimg"><img src="114-BYWJMLOP.jpg" alt="कौनsumerism cover" loading="eager"></div>
+<div class="pbody"><span class="pn">07 / Photography series</span><h3>कौनsumerism</h3><p>A black and white photo series with red doodles on the dark side of consumerism, made by a team of eleven.</p><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></div></a></div></section>
+<section class="statement"><p>From first interview to final screen, each project here is shown end to end: the problem, the research, the decisions I made and where it landed.</p></section></template>
+<template id="t-about"><section class="hero ab"><p class="eyebrow">About</p><h1>Research first, <mark>then</mark> design.</h1>
+<div class="heroside"><p>I am Arya, a UX designer based in India who specializes in research and testing. I focus on finding the real problem first, then designing interfaces that blend good looks with function, and checking them with real people.</p>
+<div class="btns"><a class="btn pri" href="https://www.behance.net/aryavansh" target="_blank" rel="noopener noreferrer">See all work on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div></div></section>
+<section class="abgrid">
+<div class="abc"><h3>How I work</h3><ul><li><b>Start with people.</b> Interviews, observation and task analysis before any screens.</li><li><b>Find the pattern.</b> Affinity mapping, personas, journey maps and empathy maps turn notes into a clear problem.</li><li><b>Test it.</b> Usability tests with real users, then changes based on what they show.</li></ul></div>
+<div class="abc"><h3>Skills</h3><div class="tags in"><span>UX research</span><span>Interviews</span><span>Task analysis</span><span>Usability testing</span><span>Affinity mapping</span><span>Personas and journey maps</span><span>UI design</span><span>Prototyping</span></div></div>
+<div class="abc"><h3>What I focus on</h3><p><b>Research and testing</b><br>User interviews, usability tests and clear insights that lead to better UI. Every project on this site shows the full path.</p></div>
+<div class="abc"><h3>Work with me</h3><p>Open to freelance and contract work, remote or on-site, in research, testing and UI design.</p><a class="btn pri" href="mailto:aryavansh000@gmail.com" target="_blank" rel="noopener noreferrer">Email me</a> <a class="btn" href="https://www.linkedin.com/in/arya-vansh-362553378/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a class="btn" href="https://www.behance.net/aryavansh" target="_blank" rel="noopener noreferrer">Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+</section></template>
+<template id="t-threads"><div class="pp" style="--pc:#992b22;--pf:#f6f0ea"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 01 / Usability testing</div><h1>Testing <em>The Threads</em>, an adaptive-clothing shopping app</h1><p class="sum">We ran a moderated usability test on an e-commerce app that sells fashion and adaptive clothing, to find problems, measure satisfaction and check our design decisions.</p>
+<div class="links"><a class="btn ghost" href="https://www.behance.net/gallery/217611827/Threads-app-for-every-individual" target="_blank" rel="noopener noreferrer">Original on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="facts"><div><small>Type</small><span>Team project</span></div><div><small>Team</small><span>Arya, Diya, Jia, Mudit</span></div><div><small>Method</small><span>Moderated remote testing</span></div><div><small>Participants</small><span>9 sessions</span></div></div></header>
+<div class="heroimg"><a href="./96-2CBCRKKK.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="96-2CBCRKKK.jpg" alt="Threads cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>Objective</b></div><div class="b"><p class="big">Find the usability problems, measure how satisfied people are, and check whether our design decisions held up.</p><p>The Threads is a fashion and lifestyle app with a secondary feature for adaptive clothing, which suits people with physical or mobility challenges. We wrote the story of two users to keep the test honest: a fashion-forward young shopper, and her grandfather, who needs clothing that works with his body.</p></div></section><section class="sec"><div class="k"><span>02</span><b>Method</b></div><div class="b"><p>Moderated remote sessions let us watch people in real time and ask why they did what they did. Each session covered three key flows:</p><ol class="steps"><li><span><b>Ordering a T-shirt.</b> Searching and ordering a product.</span></li><li><span><b>Finding adaptive clothing.</b> Reaching the adaptive options from the home page.</span></li><li><span><b>Tracking an order.</b> Finding order status and details.</span></li></ol><h4>How we ran it</h4><ul><li><b>Prepare:</b> research plan, screener, consent form, interview script and interview guide.</li><li><b>Conduct:</b> a dry run first, then the testing sessions.</li><li><b>Analyse:</b> collect data, pull out insights and group them with affinity mapping.</li></ul><p>We recruited through fashion and lifestyle forums, online design and fashion communities, and on-call or in-person conversations, using a screener. Two kinds of participant: fashion-interested shoppers, and people who deal with a physical challenge when choosing clothes.</p></div></section><section class="sec"><div class="k"><span>03</span><b>What we found</b></div><div class="b"><div class="stats"><div class="stat"><b>4.1/5</b><span>average ease-of-use rating</span></div><div class="stat"><b>9/9</b><span>finished onboarding easily</span></div><div class="stat"><b>7/9</b><span>found it hard to reach adaptive clothing</span></div><div class="stat"><b>5/9</b><span>were frustrated by the lack of micro-interactions</span></div></div><p>Average time per task was 2.5 minutes, 1.5 minutes and 20 seconds for tasks 1 to 3.</p><h4>The main problems</h4><ul><li><b>Adaptive clothing was hard to find.</b> Participants expected a clear route from the home page, but had to go into the category section. One participant could not complete the task.</li><li><b>The prototype felt unfinished in places.</b> Some buttons did nothing, so people got stuck, went back and restarted the flow.</li><li><b>Inconsistent currency on checkout.</b> Two participants noticed mixed currency standards and were confused by them.</li></ul></div></section><section class="sec"><div class="k"><span>04</span><b>What changed</b></div><div class="b"><p>Two changes came straight out of the test: the home page now surfaces the adaptive clothing category, and the checkout page uses one consistent currency standard. The deck shows both screens before and after.</p></div></section>
+<section class="gal"><h3>Pages from the test deck<small>Click an image to enlarge</small></h3><div class="g tall"><a href="./96-2CBCRKKK.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="96-2CBCRKKK.jpg" alt="Cover" loading="eager"></a><a href="./108-7IITHE4L.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="108-7IITHE4L.jpg" alt="Objective" loading="eager"></a><a href="./170-WIQ2ESLM.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="170-WIQ2ESLM.jpg" alt="Process" loading="eager"></a><a href="./177-ZYGQHYZC.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="177-ZYGQHYZC.jpg" alt="User flows" loading="eager"></a><a href="./110-7LEAFBON.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="110-7LEAFBON.jpg" alt="Order flow" loading="eager"></a><a href="./160-SJGLD4NU.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="160-SJGLD4NU.jpg" alt="Findings" loading="eager"></a><a href="./109-7J7IVAF2.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="109-7J7IVAF2.jpg" alt="Ordering a T-shirt" loading="eager"></a><a href="./111-7XS5NORJ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="111-7XS5NORJ.jpg" alt="The numbers" loading="eager"></a><a href="./147-N2XFIXKP.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="147-N2XFIXKP.jpg" alt="Affinity mapping" loading="eager"></a><a href="./133-IID5Y34V.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="133-IID5Y34V.jpg" alt="Before and after: home page" loading="eager"></a><a href="./157-S2O462U4.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="157-S2O462U4.jpg" alt="Before and after: checkout" loading="eager"></a></div></section>
+<a class="nextc" href="#/solvo-homes" style="--pc:#0bae8f;--pf:#171f2a"><small>Next project</small><b>Solvo Homes</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-solvo-homes"><div class="pp" style="--pc:#0bae8f;--pf:#171f2a"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 02 / Research to UI</div><h1>Solvo Homes: <em>trust</em> in premium property search</h1><p class="sum">A team project on property search and virtual tours for homebuyers in the Rs 5 to 15 crore segment. We researched why they do not trust current platforms, tested 32 concepts with 12 users and designed an app around the answers.</p>
+<div class="links"></div>
+<div class="facts"><div><small>Type</small><span>Team project, Group 22</span></div><div><small>Team</small><span>Dhananjay and Arya</span></div><div><small>Focus</small><span>Premium real estate, India</span></div><div><small>Output</small><span>Research, insights, UI variations, prototype</span></div></div></header>
+<div class="heroimg"><a href="./167-UXITAA6X.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="167-UXITAA6X.jpg" alt="Solvo Homes cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>The problem</b></div><div class="b"><p class="big">In India's Rs 5 to 15 crore segment, premium homebuyers face a trust gap.</p><p>Current platforms are fragmented, full of unverified listings and missing standard legal and financial information. For NRIs, HNIs and senior professionals that means frustration, legal confusion and too much reliance on brokers, even though they have the means to buy. They need a more credible, transparent and quicker way to find a home.</p></div></section><section class="sec"><div class="k"><span>02</span><b>Research</b></div><div class="b"><ul><li><b>Desk research.</b> The global PropTech market was about $32B in 2024 and is expected to double by 2028. 72% of users say online property data is incomplete or outdated.</li><li><b>Five competitors</b> studied screen by screen: Zillow, NoBroker, Square Yards, Housing.com and Homes.com.</li><li><b>Primary research.</b> 35 survey responses, 15 interviews with homebuyers, NRIs and others, and 2 observation sessions.</li></ul><p>From the interviews we built seven personas, from wealthy individuals and NRIs to investors, families relocating and financial planners.</p></div></section><section class="sec"><div class="k"><span>03</span><b>Insights</b></div><div class="b"><p>Five themes came out of the research and became the brief: trust and decision-making, information overload, operational challenges, service expectations, and a still-emerging focus on verification and concierge-led ownership.</p></div></section><section class="sec"><div class="k"><span>04</span><b>Ideas and testing</b></div><div class="b"><p>We made 32 deliberately divergent "sacrificial" concepts, each readable at a glance, such as a Transparency Tag for verified cost breakdowns, an AR neighbourhood map and a listing that fades unless it is re-verified in person. We then interviewed 12 users on them and grouped the answers into four themes: trust and transparency, decision making, experience and presentation, and personalization and relevance.</p></div></section><section class="sec"><div class="k"><span>05</span><b>Design</b></div><div class="b"><p>We mapped the information architecture, built a design system and wireframes, and made one mood board per insight theme. Five UI variations followed, from light and clean to dark and premium to map-led. Variation 5 went forward into the final prototype, with a responsive version for desktop and mobile.</p></div></section><section class="sec"><div class="k"><span>06</span><b>What we learned</b></div><div class="b"><ul><li>Sacrificial concepts test ideas well, so stay as divergent as you can.</li><li>A concept should be understood at a glance, without reading the headline.</li><li>Testing showed which features users actually care about, against what we assumed.</li><li>Split interview roles: one person observes and notes, the other keeps the interview short.</li><li>A common data structure for every interview makes pattern finding much faster.</li></ul></div></section>
+<section class="gal"><h3>Pages from the case study<small>Click an image to enlarge</small></h3><div class="g"><a href="./118-DCARVEM3.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="118-DCARVEM3.jpg" alt="The trust gap" loading="eager"></a><a href="./138-JFGNGUD7.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="138-JFGNGUD7.jpg" alt="Competitor study" loading="eager"></a><a href="./113-ALSIXKM7.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="113-ALSIXKM7.jpg" alt="Primary research" loading="eager"></a><a href="./117-D6BLCRXW.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="117-D6BLCRXW.jpg" alt="Personas" loading="eager"></a><a href="./166-UV7IWDQ5.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="166-UV7IWDQ5.jpg" alt="User journey" loading="eager"></a><a href="./115-COTVVLNL.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="115-COTVVLNL.jpg" alt="Sacrificial concepts" loading="eager"></a><a href="./120-DL22GTW3.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="120-DL22GTW3.jpg" alt="Concepts from the wall" loading="eager"></a><a href="./165-UCBJ3C3N.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="165-UCBJ3C3N.jpg" alt="Insight theme: trust" loading="eager"></a><a href="./168-UYWCW4OQ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="168-UYWCW4OQ.jpg" alt="Information architecture" loading="eager"></a><a href="./171-WKNBVMA7.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="171-WKNBVMA7.jpg" alt="Design system" loading="eager"></a><a href="./127-GRCHHGGR.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="127-GRCHHGGR.jpg" alt="Wireframes" loading="eager"></a><a href="./172-X3NIIINI.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="172-X3NIIINI.jpg" alt="Mood boards" loading="eager"></a><a href="./135-IRTT7L5T.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="135-IRTT7L5T.jpg" alt="UI variation 1" loading="eager"></a><a href="./103-4RJNJYR3.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="103-4RJNJYR3.jpg" alt="UI variation 3" loading="eager"></a><a href="./143-LD27NI2G.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="143-LD27NI2G.jpg" alt="UI variation 4" loading="eager" data-instinct-loading=""></a><a href="./146-M75G5A3T.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="146-M75G5A3T.jpg" alt="Final prototype" loading="eager"></a><a href="./164-U5S7Z2AK.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="164-U5S7Z2AK.jpg" alt="Responsive UI" loading="eager"></a><a href="./130-I36JL6DB.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="130-I36JL6DB.jpg" alt="Takeaways" loading="eager" data-instinct-loading=""></a></div></section>
+<a class="nextc" href="#/crisis-response" style="--pc:#f4c20d;--pf:#141414"><small>Next project</small><b>Crisis Response and Disaster Relief</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-crisis-response"><div class="pp" style="--pc:#f4c20d;--pf:#141414"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 03 / Research to prototype</div><h1>Making fire safety tools <em>usable</em> for government school students</h1><p class="sum">A UX study on why fire safety equipment is hard to use in an emergency, ending in a redesigned fire extinguisher prototype built around low-cost manufacturing.</p>
+<div class="links"><a class="btn ghost" href="https://www.behance.net/gallery/219612565/Crisis-Response-and-Disaster-Relief-UX-Study" target="_blank" rel="noopener noreferrer">Original on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="facts"><div><small>Type</small><span>Team project</span></div><div><small>Focus</small><span>Public safety, government schools</span></div><div><small>Method</small><span>Double Diamond</span></div><div><small>Output</small><span>Research and working prototype</span></div></div></header>
+<div class="heroimg"><a href="./176-ZHZCTSK5.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="176-ZHZCTSK5.jpg" alt="Crisis Response and Disaster Relief cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>The problem</b></div><div class="b"><p class="big">How might we make sure self-sufficient fire safety tools are accessible to government school students?</p><p>Fires in school buildings get worse when people are untrained and the equipment is heavy and technical.</p></div></section><section class="sec"><div class="k"><span>02</span><b>Research</b></div><div class="b"><ul><li><b>Secondary research.</b> Fire statistics in India, cooking gas leaks as a leading cause of accidental fires, fire safety law and no-objection certificate rules, and case studies of past school fires.</li><li><b>Primary research.</b> Interviews and observation with fire officers and staff at one private school and one government school.</li><li><b>Analysis.</b> Thematic analysis, two personas (a principal and a student), an empathy map and a stakeholder map.</li></ul></div></section><section class="sec"><div class="k"><span>03</span><b>Ideas</b></div><div class="b"><p>We brainstormed from the question above. Ideas included fire blankets, fire extinguisher balls, smoke exhaust, LED exit signage, and changes to the extinguisher itself: wheels, bag-style straps, lighter material and an easier handle.</p></div></section><section class="sec"><div class="k"><span>04</span><b>The solution</b></div><div class="b"><p>A simplified extinguisher with a grab-and-run casing, so a person can pull it out and go without getting stuck on a hook system. The body is made from sheet metal sealed with an O-ring.</p></div></section><section class="sec"><div class="k"><span>05</span><b>Feedback</b></div><div class="b"><div class="quote">Our mentor, a practising product designer, reviewed the prototype and found it well made. They singled out the sheet metal and O-ring as a smart choice that would be cheaper and simpler to manufacture than existing extinguishers.</div><p>This is the first iteration of the prototype, and with the time we had it has not been through user testing yet. The next step is to test grip and carry with students and staff in a real school.</p></div></section><section class="sec"><div class="k"><span>06</span><b>What I learned</b></div><div class="b"><p>Research on a public safety problem needs the people who handle it, not just statistics. And a good idea still has to pass the production test: cost, materials and ease of manufacture.</p></div></section>
+<section class="gal"><h3>Pages from the case study<small>Click an image to enlarge</small></h3><div class="g"><a href="./173-XP5NQFFQ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="173-XP5NQFFQ.jpg" alt="The path from research to prototype" loading="eager"></a><a href="./142-LBO7PXO4.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="142-LBO7PXO4.jpg" alt="Cooking gas leaks, the biggest cause" loading="eager"></a><a href="./152-PQI7MUGC.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="152-PQI7MUGC.jpg" alt="School fire case studies" loading="eager"></a><a href="./149-NPP5WW5E.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="149-NPP5WW5E.jpg" alt="Two users" loading="eager"></a><a href="./102-4MNPW6B2.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="102-4MNPW6B2.jpg" alt="What we found" loading="eager"></a><a href="./150-NXOI6QCF.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="150-NXOI6QCF.jpg" alt="Brainstorm around the question" loading="eager"></a><a href="./123-E3BZUI57.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="123-E3BZUI57.jpg" alt="Ideas part 1" loading="eager"></a><a href="./128-HAGLXAU3.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="128-HAGLXAU3.jpg" alt="The prototype" loading="eager"></a></div></section>
+<a class="nextc" href="#/task-management" style="--pc:#d4f27c;--pf:#141414"><small>Next project</small><b>Task Management</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-task-management"><div class="pp" style="--pc:#d4f27c;--pf:#141414"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 04 / UX research</div><h1>Why students plan with <em>WhatsApp</em> and not a planner</h1><p class="sum">A research study on why students plan with familiar apps like WhatsApp and notes instead of tools built for planning.</p>
+<div class="links"><a class="btn ghost" href="https://www.behance.net/gallery/219611899/Task-Management" target="_blank" rel="noopener noreferrer">Original on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="facts"><div><small>Type</small><span>Team project</span></div><div><small>Published</small><span>February 2025</span></div><div><small>Output</small><span>Research insights</span></div><div><small>Method</small><span>Interviews, task analysis</span></div></div></header>
+<div class="heroimg"><a href="./162-TFR3JTR6.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="162-TFR3JTR6.jpg" alt="Task Management cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>Research questions</b></div><div class="b"><ul><li>Why do students favour familiar built-in tools for planning, even when they are not built for it?</li><li>How do students manage daily tasks, and what challenges do they face?</li><li>What tools and methods do they use, and how do these affect productivity?</li></ul></div></section><section class="sec"><div class="k"><span>02</span><b>Method</b></div><div class="b"><ol class="steps"><li><span><b>Screener survey</b> to pick participants: a student, plans their day, uses tools not meant for planning.</span></li><li><span><b>Interviews</b> with students about goals, daily routine and frustrations.</span></li><li><span><b>Task analysis</b> of how a plan is made and followed, using screenshots of participants' own plans.</span></li><li><span><b>Stakeholder interview</b> with a parent who receives the daily plan.</span></li><li><span><b>Secondary research</b> and a competitor look at Apple Notes and Google Calendar.</span></li><li><span><b>Affinity mapping and thematic analysis,</b> an empathy map and a persona, The Thinker.</span></li></ol></div></section><section class="sec"><div class="k"><span>03</span><b>Insights</b></div><div class="b"><p class="big">Sending the plan to a parent on WhatsApp works as an accountability step.</p><p>It is an extra step students did not plan for, and it keeps them on track.</p><ul><li><b>Familiarity drives tool choice.</b> Students stay with tools they already use.</li><li><b>Accountability matters.</b> Someone checking in changes behaviour even when the tool is simple.</li><li><b>Finishing a task feels good.</b> That sense of accomplishment is a reason to keep planning.</li></ul></div></section><section class="sec"><div class="k"><span>04</span><b>Actionable insights</b></div><div class="b"><div class="grid2"><div class="note"><h5>01 Build accountability into the workflow</h5><p>Clear accountability features can improve productivity by giving a sense of ownership and responsibility.</p></div><div class="note"><h5>02 Make finishing feel rewarding</h5><p>Task completion is satisfying when the process creates a sense of purpose, autonomy and positive emotion.</p></div></div></div></section>
+<section class="gal"><h3>Pages from the case study<small>Click an image to enlarge</small></h3><div class="g"><a href="./154-QVBR72DW.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="154-QVBR72DW.jpg" alt="Scoping out and defining the scope" loading="eager"></a><a href="./101-4JYHCAS6.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="101-4JYHCAS6.jpg" alt="Research goal and questions" loading="eager"></a><a href="./112-ALNEZLHP.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="112-ALNEZLHP.jpg" alt="Thematic analysis and insights" loading="eager"></a><a href="./119-DITWFWIH.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="119-DITWFWIH.jpg" alt="Task flow maps" loading="eager"></a><a href="./161-T3ZGJHKQ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="161-T3ZGJHKQ.jpg" alt="Stakeholder interview" loading="eager"></a><a href="./126-GOLLIWNC.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="126-GOLLIWNC.jpg" alt="User persona, The Thinker" loading="eager"></a><a href="./104-4UOQDGRV.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="104-4UOQDGRV.jpg" alt="Empathy map" loading="eager"></a><a href="./136-IWRAU4U2.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="136-IWRAU4U2.jpg" alt="Actionable insights" loading="eager"></a></div></section>
+<a class="nextc" href="#/the-face" style="--pc:#ee2f24;--pf:#fff4f0"><small>Next project</small><b>The Face, online</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-the-face"><div class="pp" style="--pc:#ee2f24;--pf:#fff4f0"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 05 / Branding</div><h1>The Face, <em>moved online</em> without losing the style</h1><p class="sum">A style guide and web redesign concept for The Face, the British magazine that defined youth culture from 1980 to 2004. Mentored by Pratyush Kashyap.</p>
+<div class="links"></div>
+<div class="facts"><div><small>Type</small><span>Branding concept</span></div><div><small>Mentor</small><span>Pratyush Kashyap</span></div><div><small>Type family</small><span>Folio</span></div><div><small>Colours</small><span>Vibrant red, deep dark grey</span></div></div></header>
+<div class="heroimg"><a href="./121-DVV4773J.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="121-DVV4773J.jpg" alt="The Face, online cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>The brief</b></div><div class="b"><p class="big">Keep the style. Move it online.</p><p>The Face was launched by Nick Logan and mixed music, fashion and lifestyle to practically invent the "style magazine". The redesign keeps the familiar logo and feel to honour that history and tap into the return of retro, and aims for a fresh, easy-to-use website for today's youth culture.</p></div></section><section class="sec"><div class="k"><span>02</span><b>Inspiration</b></div><div class="b"><p>The moodboard pulls magazine art, stories, adverts and covers, with layouts that use the palette throughout, plus explorations of type and modern magazine design. Themes: creativity, exploration, the moon and mechanics. Keywords like zeitgeist, subversive, iconic and underground shaped the logo.</p></div></section><section class="sec"><div class="k"><span>03</span><b>Type and colour</b></div><div class="b"><p>One family for headings and body: Folio, from Adobe. Clean, modern and easy to read. Helvetica felt generic and Myriad Pro overused. A vibrant red (#EE2F24) and a deep dark grey (#0E0D17) give a revitalised but assertive look, with pure red and black kept for emphasis.</p></div></section>
+<section class="gal"><h3>Pages from the style guide, plus an experimental take<small>Click an image to enlarge</small></h3><div class="g"><a href="./132-IEIGECRM.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="132-IEIGECRM.jpg" alt="1980 to 2004" loading="eager"></a><a href="./151-POFLKWPK.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="151-POFLKWPK.jpg" alt="Moodboard" loading="eager"></a><a href="./144-LH2PB36U.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="144-LH2PB36U.jpg" alt="Keywords" loading="eager"></a><a href="./140-JQY3GKBV.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="140-JQY3GKBV.jpg" alt="Typography" loading="eager"></a><a href="./174-YI235SOK.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="174-YI235SOK.jpg" alt="Colour palette" loading="eager"></a><a href="./106-63ZXKOB6.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="106-63ZXKOB6.jpg" alt="Concept note" loading="eager"></a><a href="./125-GDSFXDOU.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="125-GDSFXDOU.jpg" alt="The mark" loading="eager"></a><a href="./137-JFA4ZLTF.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="137-JFA4ZLTF.jpg" alt="Keep the style, move it online" loading="eager"></a><a href="./105-4XSOYOUU.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="105-4XSOYOUU.jpg" alt="Experimental cover" loading="eager"></a><a href="./107-73R5USBU.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="107-73R5USBU.jpg" alt="Experimental: moodboard" loading="eager"></a><a href="./129-HS3IMI6U.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="129-HS3IMI6U.jpg" alt="Experimental: typography" loading="eager"></a><a href="./159-SFFHXQ22.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="159-SFFHXQ22.jpg" alt="Experimental: closing" loading="eager"></a></div></section>
+<a class="nextc" href="#/tourism" style="--pc:#d9d4ff;--pf:#17123f"><small>Next project</small><b>Aro, a route out</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-tourism"><div class="pp" style="--pc:#d9d4ff;--pf:#17123f"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 06 / Product concept</div><h1>Aro, <em>a route out</em>: travel planned around your interests</h1><p class="sum">An interest-based travel planning app that helps people discover, join or create journeys with like-minded travellers, with AI personalisation and local human support.</p>
+<div class="links"><a class="btn ghost" href="https://www.behance.net/gallery/232499009/Tourism-Design-Project" target="_blank" rel="noopener noreferrer">Original on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="facts"><div><small>Type</small><span>Team project</span></div><div><small>Group</small><span>Group 25</span></div><div><small>Focus</small><span>Travel, personalisation</span></div><div><small>Output</small><span>Research to conceptual UI</span></div></div></header>
+<div class="heroimg"><a href="./98-3GEDXXYM.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="98-3GEDXXYM.jpg" alt="Aro, a route out cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>Overview</b></div><div class="b"><p class="big">Many of us have travel plans shaped by personal interests that the people around us do not share.</p><p>Whether it is heritage sites, a trek to a hidden waterfall or a local cultural festival, those plans often stay unfulfilled for lack of like-minded company. Aro helps travellers discover, join or create journeys based on their interests, whether spiritual, cultural, nature-driven or leisure-focused.</p></div></section><section class="sec"><div class="k"><span>02</span><b>Problem</b></div><div class="b"><div class="grid2"><div class="note"><h5>Generic platforms</h5><p>Travel platforms do not reflect a person's interests, mood or intent.</p></div><div class="note"><h5>Scattered planning</h5><p>People jump between apps and blogs just to plan one trip.</p></div><div class="note"><h5>Little local support</h5><p>Poor support for local languages, regional insight and authentic experiences.</p></div><div class="note"><h5>Hard to get help</h5><p>AI-only or slow human support makes planning and travelling stressful.</p></div></div></div></section><section class="sec"><div class="k"><span>03</span><b>Users and insights</b></div><div class="b"><p><b>Target users:</b> aged 18 to 30, in Tier 1 and Tier 2 cities. Students, young professionals and hobby-driven people who are eager to explore but lack like-minded travel companions, and who care more about vibe, culture and experience than logistics.</p><ul><li>Travellers want trips that reflect their interests, not generic packages.</li><li>Emotions drive travel choices, but platforms ignore how users feel.</li><li>Even digital users want human help when plans get complex.</li></ul><p>We built three personas, a Spiritual Traveler, a Nature and Culture Explorer, and a Personal and Business Flex Traveler, and mapped online and offline journeys for them.</p></div></section><section class="sec"><div class="k"><span>04</span><b>Key features</b></div><div class="b"><ul><li>Interest-based trip discovery</li><li>AI-powered itinerary builder</li><li>Localised experiences and events</li><li>Multilingual and regional support</li><li>Hybrid support system, AI plus human</li></ul></div></section><section class="sec"><div class="k"><span>05</span><b>Prioritising</b></div><div class="b"><p>We ran SCAMPER on the idea, then scored six candidate features with the RICE method (reach, impact, confidence, effort). Interest-based onboarding scored high on impact and confidence with low effort, and the modular card system had the widest reach.</p><h4>Design philosophy</h4><ul><li>Seamless UX that prioritises low friction and high discovery.</li><li>Vibe-first UI that is playful yet trustworthy.</li><li>Micro-commitment flows to reduce user drop-out.</li><li>Trust built through verified content and shared-interest design.</li></ul><p>The design system uses Plus Jakarta Sans for titles and headlines, and ends in a conceptual UI.</p></div></section>
+<section class="gal"><h3>Pages from the project deck<small>Click an image to enlarge</small></h3><div class="g"><a href="./145-LRECV5I7.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="145-LRECV5I7.jpg" alt="Overview" loading="eager"></a><a href="./156-RIAN2VDE.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="156-RIAN2VDE.jpg" alt="Secondary research" loading="eager"></a><a href="./122-DXJMLY2S.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="122-DXJMLY2S.jpg" alt="User insights" loading="eager"></a><a href="./158-SDBS6NFC.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="158-SDBS6NFC.jpg" alt="User personas" loading="eager"></a><a href="./97-2IKCQO7U.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="97-2IKCQO7U.jpg" alt="User journey" loading="eager"></a><a href="./116-D4HKCGSF.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="116-D4HKCGSF.jpg" alt="RICE method" loading="eager"></a><a href="./131-I7E5HFX7.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="131-I7E5HFX7.jpg" alt="Design system" loading="eager"></a><a href="./134-ILV7RVPX.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="134-ILV7RVPX.jpg" alt="Conceptual UI" loading="eager"></a></div></section>
+<a class="nextc" href="#/kaunsumerism" style="--pc:#ece9e4;--pf:#111111"><small>Next project</small><b>कौनsumerism</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+<template id="t-kaunsumerism"><div class="pp" style="--pc:#ece9e4;--pf:#111111"><header class="band"><a class="back" href="#/work"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>All work</a>
+<div class="kick">Case study 07 / Photography series</div><h1>कौनsumerism, <em>the dark side</em> of buying</h1><p class="sum">A photography series that shows the dark side of consumerism through black and white images with red doodles. A team of eleven, with each person conceptualising and producing their own image.</p>
+<div class="links"><a class="btn ghost" href="https://www.behance.net/gallery/219101381/x" target="_blank" rel="noopener noreferrer">Original on Behance <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="facts"><div><small>Type</small><span>Team photography series</span></div><div><small>Published</small><span>February 2025</span></div><div><small>Team</small><span>11 contributors</span></div><div><small>Style</small><span>Black and white, red doodle overlays</span></div></div></header>
+<div class="heroimg"><a href="./114-BYWJMLOP.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="114-BYWJMLOP.jpg" alt="कौनsumerism cover"></a></div>
+<section class="sec"><div class="k"><span>01</span><b>The idea</b></div><div class="b"><p class="big">Showcasing the dark side of consumerism through a series of images.</p><p>Each image takes one side of buying culture, such as fast fashion, brand status, price tags on people, junk food and screens, and marks it with a red doodle over a black and white photo.</p></div></section><section class="sec"><div class="k"><span>02</span><b>How it was made</b></div><div class="b"><p>Conceptualisation and production was done at an individual level for each image, so every team member came up with and shot their own frame. Creative direction and photography were by Bhavya Mittal. Doodles and post-processing were by Ayaan Hooda. Arya is one of the eleven credited contributors.</p></div></section><section class="sec"><div class="k"><span>03</span><b>The look</b></div><div class="b"><p>Everything is black and white except the red. The doodles act as the commentary: a tag on a tongue, a diamond against a bloody hand, a body outline in a pile of clothes. One colour keeps twelve different images reading as one series.</p></div></section>
+<section class="gal"><h3>The series<small>Click an image to enlarge</small></h3><div class="g"><a href="./114-BYWJMLOP.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="114-BYWJMLOP.jpg" alt="Brand bags and bound hands" loading="eager"></a><a href="./148-NP6YRNQ5.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="148-NP6YRNQ5.jpg" alt="Umbrella and fashion bags" loading="eager"></a><a href="./100-42MKHXNL.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="100-42MKHXNL.jpg" alt="Price tag tongue" loading="eager"></a><a href="./141-KCOGNAIZ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="141-KCOGNAIZ.jpg" alt="Dinner plate" loading="eager"></a><a href="./155-R5P7HB6J.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="155-R5P7HB6J.jpg" alt="Diamond and bloody hand" loading="eager"></a><a href="./175-YTU7BHCP.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="175-YTU7BHCP.jpg" alt="Crown and kneeling figure" loading="eager"></a><a href="./153-Q4LWQ3VX.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="153-Q4LWQ3VX.jpg" alt="Pile of clothes" loading="eager"></a><a href="./163-TOJRLGXZ.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="163-TOJRLGXZ.jpg" alt="Price tags on a person" loading="eager"></a><a href="./169-VTXDRK5X.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="169-VTXDRK5X.jpg" alt="Luxury bag exchange" loading="eager"></a><a href="./139-JIHTIWRN.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="139-JIHTIWRN.jpg" alt="Junk food exchange" loading="eager"></a><a href="./124-FZ456ZAO.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="124-FZ456ZAO.jpg" alt="Mirror conversation" loading="eager"></a><a href="./99-3LNSUDI6.jpg" data-zoom="" target="_blank" rel="noopener noreferrer"><img src="99-3LNSUDI6.jpg" alt="Screen and eyes" loading="eager"></a></div></section>
+<a class="nextc" href="#/threads" style="--pc:#992b22;--pf:#f6f0ea"><small>Next project</small><b>Threads</b><span class="go"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a></div></template>
+
+<script>(function(){
+var root=document.documentElement, view=document.getElementById('view'), lb=document.getElementById('lb');
+root.classList.add('js');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var routes=['home','about','threads','solvo-homes','crisis-response','task-management','the-face','tourism','kaunsumerism'];
+function routeName(){var h=location.hash.replace(/^#\/?/,'').split('?')[0];if(h===''||h==='work')return 'home';return routes.indexOf(h)>-1?h:'home'}
+// theme: saved in localStorage so it stays across pages and visits
+var meta=document.querySelector('meta[name=theme-color]');
+function setTheme(t,save){root.setAttribute('data-theme',t);if(meta)meta.content=t==='light'?'#f5f2ea':'#0d0d0e';if(save){try{localStorage.setItem('av-theme',t)}catch(e){}}}
+setTheme(root.getAttribute('data-theme'),false);
+document.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='light'?'dark':'light',true)});
+// render a route
+var first=true;
+function render(){
+  var n=routeName(), t=document.getElementById('t-'+n);
+  view.innerHTML=t.innerHTML;
+  var links=document.querySelectorAll('.nav nav a');
+  links.forEach(function(a){a.classList.remove('on')});
+  var cur=n==='home'?'#/work':(n==='about'?'#/about':null);
+  if(cur){var a=document.querySelector('.nav nav a[href="'+cur+'"]');if(a)a.classList.add('on')}
+  document.title=(n==='home'?'':(titleOf()+' | '))+'Arya Vansh, UX/UI designer';
+  window.scrollTo(0,0);
+  reveal();
+}
+function titleOf(){var h=view.querySelector('h1');return h?h.textContent.trim().slice(0,70):''}
+function swap(){
+  if(first||reduce){first=false;render();return}
+  view.classList.add('leaving');
+  setTimeout(function(){render();view.classList.remove('leaving');view.classList.add('entering');requestAnimationFrame(function(){requestAnimationFrame(function(){view.classList.remove('entering')})})},260);
+}
+// scroll reveal
+var io=null;
+function reveal(){
+  if(io)io.disconnect();
+  var sel='.pc,.abc,.stat,.sec,.g,.steps li,.stats,.nextc,.statement,.tags,.heroimg,.work .wh,.end .big,.end .btn,.end .small,.facts>div,.k';
+  var els=[].slice.call(view.querySelectorAll(sel)).filter(function(e){return !e.closest('[data-r]')});
+  var footer=document.querySelector('footer.end');
+  if(footer)[].slice.call(footer.children).forEach(function(c){els.push(c)});
+  els.forEach(function(e,i){e.setAttribute('data-r','');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',(Math.min(sib,5)*0.07)+'s')});
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  els.forEach(function(e){io.observe(e)});
+}
+// lightbox
+view.addEventListener('click',function(e){
+  var g=e.target.closest('.g');
+  if(!g)return;
+  var img=g.querySelector('img');if(!img)return;
+  e.preventDefault();
+  var old=lb.querySelector('img');if(old)old.remove();
+  var big=document.createElement('img');big.src=img.currentSrc||img.src;big.alt=img.alt||'';
+  lb.insertBefore(big,lb.firstChild);lb.classList.add('on');document.body.style.overflow='hidden';
+});
+function closeLb(){lb.classList.remove('on');document.body.style.overflow=''}
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+// header hide on scroll down, progress bar
+var nav=document.querySelector('.nav'),bar=document.getElementById('progress'),lastY=0,tick=false;
+window.addEventListener('scroll',function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(!reduce){if(y>lastY+6&&y>240)nav.classList.add('hide');else if(y<lastY-6||y<80)nav.classList.remove('hide')}
+    lastY=y;tick=false;
+  });
+},{passive:true});
+window.addEventListener('hashchange',swap);
+swap();
+})();
+</script>
+</body>
+</html>
