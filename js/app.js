@@ -73,8 +73,18 @@ window.addEventListener('scroll',function(){
     lastY=y;tick=false;
   });
 },{passive:true});
-// "Contact" in the nav scrolls to the footer contact buttons instead of changing page
-document.addEventListener('click',function(e){var c=e.target.closest('[data-contact]');if(!c)return;e.preventDefault();var f=document.getElementById('contact');if(f)f.scrollIntoView({behavior:'smooth',block:'end'})});
+// "Contact" in the nav: go home (if needed) and scroll to the contact section
+function toContact(){var f=document.getElementById('contact');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-contact]');if(!c)return;e.preventDefault();
+  if(location.hash===''||location.hash==='#/'||location.hash==='#/home'){toContact()}else{location.hash='#/';setTimeout(toContact,900)}});
+// contact form: send through Web3Forms, fall back to a mailto draft if it fails
+document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='cf')return;e.preventDefault();
+  var m=document.getElementById('fmsg'),d=new FormData(f);m.textContent='Sending...';
+  fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d}).then(function(r){return r.json()}).then(function(j){
+    if(j.success){m.textContent='Sent. Thank you.';f.reset()}else throw 0
+  }).catch(function(){
+    m.innerHTML='Could not send. <a href="mailto:aryavansh000@gmail.com?subject='+encodeURIComponent('Portfolio contact')+'&body='+encodeURIComponent((d.get('message')||'')+'\n\n'+(d.get('name')||'')+' '+(d.get('email')||''))+'">Email me instead</a>'
+  })});
 window.addEventListener('hashchange',swap);
 swap();
 })();
