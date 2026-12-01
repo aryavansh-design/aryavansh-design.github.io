@@ -852,5 +852,16 @@ ts small {
 }
 
 /* Contact buttons in the footer */
-.end .btns.contact{margin-top:14px}
+
 .end{scroll-margin-top:0}
+
+/* ---- Contact section (home) ---- */
+.cform{max-width:1180px;margin:0 auto;padding:64px clamp(18px,4vw,56px) 56px;border-top:1px solid var(--line,rgba(128,128,128,.3))}
+.cform h2{margin:0 0 22px;font:700 clamp(28px,3.4vw,44px) "Space Grotesk";letter-spacing:-.03em}
+.cform form{margin-top:28px;display:grid;gap:14px;max-width:560px}
+.cform label{display:grid;gap:6px;font:500 13px "DM Mono";color:var(--muted)}
+.cform input,.cform textarea{font:400 16px "Space Grotesk";color:var(--text);background:transparent;border:1.5px solid var(--text);border-radius:14px;padding:12px 14px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--lime,#d4f27c);outline-offset:2px}
+.cform button{justify-self:start;cursor:pointer}
+.fmsg{margin:0;font:400 14px "DM Mono";color:var(--muted)}
+.gdiv{border:0;border-top:1px solid rgba(128,128,128,.35);margin:48px 0 40px}
