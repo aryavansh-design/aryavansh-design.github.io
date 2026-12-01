@@ -50,8 +50,14 @@ html{scroll-behavior:smooth}
 .band h1{animation-delay:.1s}.band .sum{animation-delay:.2s}.band .links{animation-delay:.28s}.facts{animation-delay:.38s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
+/* Reduced motion (Windows "show animations" off, or OS setting): keep it gentle.
+   Slow fades only, no sliding or zooming. */
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .js [data-r]{opacity:1;transform:none;transition:none}
- #view,.pc,.nextc,.g,.btn,.hero *,.band *,.facts,.lb.on,.lb.on img{animation:none!important;transition:none!important}
+ .js [data-r]{transform:none;transition:opacity .9s ease;transition-delay:var(--d,0s)}
+ #view,#view.leaving,#view.entering{transform:none;transition:opacity .4s ease}
+ .pc:hover,.nextc:hover,.abc:hover,.g:hover,.btn:hover,.pc:hover .pimg img{transform:none}
+ .hero *,.band *,.facts{animation:rise-soft .9s ease both}
+ @keyframes rise-soft{from{opacity:0}to{opacity:1}}
+ .nav.hide{transform:none}
 }
