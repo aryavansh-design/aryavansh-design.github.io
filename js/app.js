@@ -8,6 +8,7 @@
 (function(){
 var root=document.documentElement, view=document.getElementById('view'), lb=document.getElementById('lb');
 root.classList.add('js');
+// Reduced-motion users get a gentle fade only (see motion.css), never fully static pages.
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var routes=['home','about','threads','solvo-homes','crisis-response','task-management','the-face','tourism','kaunsumerism'];
 function routeName(){var h=location.hash.replace(/^#\/?/,'').split('?')[0];if(h===''||h==='work')return 'home';return routes.indexOf(h)>-1?h:'home'}
@@ -31,7 +32,7 @@ function render(){
 }
 function titleOf(){var h=view.querySelector('h1');return h?h.textContent.trim().slice(0,70):''}
 function swap(){
-  if(first||reduce){first=false;render();return}
+  if(first){first=false;render();return}
   view.classList.add('leaving');
   setTimeout(function(){render();view.classList.remove('leaving');view.classList.add('entering');requestAnimationFrame(function(){requestAnimationFrame(function(){view.classList.remove('entering')})})},380);
 }
@@ -44,7 +45,7 @@ function reveal(){
   var footer=document.querySelector('footer.end');
   if(footer)[].slice.call(footer.children).forEach(function(c){els.push(c)});
   els.forEach(function(e,i){e.setAttribute('data-r','');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',(Math.min(sib,6)*0.1)+'s')});
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv')});return}
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv')});return}
   io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('rv');io.unobserve(en.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.08});
   els.forEach(function(e){io.observe(e)});
 }
@@ -68,7 +69,7 @@ window.addEventListener('scroll',function(){
   requestAnimationFrame(function(){
     var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
     bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
-    if(!reduce){if(y>lastY+6&&y>240)nav.classList.add('hide');else if(y<lastY-6||y<80)nav.classList.remove('hide')}
+    if(true){if(y>lastY+6&&y>240)nav.classList.add('hide');else if(y<lastY-6||y<80)nav.classList.remove('hide')}
     lastY=y;tick=false;
   });
 },{passive:true});
