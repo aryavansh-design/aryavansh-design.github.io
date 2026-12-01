@@ -851,7 +851,7 @@ body:has(> #root > .artifact-card){background:transparent}body:has(> #root > .ar
 #view.leaving{opacity:0;transform:translateY(10px)}
 #view.entering{opacity:0;transform:translateY(14px)}
 .js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
-.js [data-r].in{opacity:1;transform:none}
+.js [data-r].rv{opacity:1;transform:none}
 .pc,.nextc,.abc,.stat,.btn,.g{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s}
 @media (hover:hover){
  .pc:hover,.nextc:hover,.abc:hover{transform:translateY(-4px)}
@@ -1011,8 +1011,8 @@ function reveal(){
   var footer=document.querySelector('footer.end');
   if(footer)[].slice.call(footer.children).forEach(function(c){els.push(c)});
   els.forEach(function(e,i){e.setAttribute('data-r','');var sib=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.setProperty('--d',(Math.min(sib,5)*0.07)+'s')});
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv')});return}
+  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('rv');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
   els.forEach(function(e){io.observe(e)});
 }
 // lightbox
