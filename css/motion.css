@@ -1,37 +1,57 @@
 /*
   Motion layer: scroll reveal, hover lift, page fade, progress bar.
-  All of it switches off for people who prefer reduced motion (see the last block).
+  Soft easing, slow gentle movement. Everything switches off for people
+  who prefer reduced motion (last block).
 */
-.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--lime);z-index:60;pointer-events:none}
-#view{transition:opacity .35s ease,transform .35s ease}
-#view.leaving{opacity:0;transform:translateY(10px)}
-#view.entering{opacity:0;transform:translateY(14px)}
-.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);will-change:opacity,transform}
+:root{--ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+
+/* reading progress bar at the top */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--lime);z-index:60;pointer-events:none;transition:transform .15s linear}
+
+/* page change: old page fades out, new page eases in */
+#view{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+#view.leaving{opacity:0;transform:translateY(8px)}
+#view.entering{opacity:0;transform:translateY(18px)}
+
+/* scroll reveal: starts a little lower and faded, settles slowly */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out);transition-delay:var(--d,0s);will-change:opacity,transform}
 .js [data-r].rv{opacity:1;transform:none}
-.pc,.nextc,.abc,.stat,.btn,.g{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s}
+
+/* hover: small lift, slow image zoom */
+.pc,.nextc,.abc,.stat,.btn,.g{transition:transform .6s var(--ease-out),box-shadow .5s var(--ease),border-color .3s var(--ease),background .3s var(--ease),color .3s var(--ease)}
 @media (hover:hover){
- .pc:hover,.nextc:hover,.abc:hover{transform:translateY(-4px)}
- .g:hover{transform:scale(1.012)}
- .btn:hover{transform:translateY(-2px)}
- .pimg img,.heroimg img,.g img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
- .pc:hover .pimg img{transform:scale(1.045)}
+ .pc:hover,.nextc:hover,.abc:hover{transform:translateY(-3px)}
+ .g:hover{transform:scale(1.008)}
+ .btn:hover{transform:translateY(-1px)}
+ .pimg img,.heroimg img,.g img{transition:transform 1.2s var(--ease-out)}
+ .pc:hover .pimg img{transform:scale(1.03)}
 }
 .pimg,.g{overflow:hidden}
-.nav{transition:transform .35s ease,background .25s,border-color .25s}
+
+/* header slides away on scroll down, back on scroll up */
+.nav{transition:transform .5s var(--ease),background .3s var(--ease),border-color .3s var(--ease)}
 .nav.hide{transform:translateY(-100%)}
-.tbtn{transition:transform .5s cubic-bezier(.2,.7,.2,1),background .25s}
-.tbtn:active{transform:rotate(25deg) scale(.92)}
-.lb{animation:none}
-.lb.on{animation:lbin .25s ease both}
+
+/* dark/light button turns a little when pressed */
+.tbtn{transition:transform .6s var(--ease-out),background .3s var(--ease)}
+.tbtn:active{transform:rotate(20deg) scale(.94)}
+
+/* image viewer */
+.lb.on{animation:lbin .35s var(--ease) both}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
-.lb.on img{animation:lbimg .35s cubic-bezier(.2,.7,.2,1) both}
-@keyframes lbimg{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-.hero h1,.hero .eyebrow,.hero .heroside{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .heroside{animation-delay:.24s}
-.band .kick,.band h1,.band .sum,.band .links,.facts{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.band h1{animation-delay:.08s}.band .sum{animation-delay:.16s}.band .links{animation-delay:.22s}.facts{animation-delay:.3s}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.lb.on img{animation:lbimg .5s var(--ease-out) both}
+@keyframes lbimg{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+/* first load of each page: title area rises in one piece after another */
+.hero h1,.hero .eyebrow,.hero .heroside{animation:rise 1s var(--ease-out) both}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.14s}.hero .heroside{animation-delay:.3s}
+.band .kick,.band h1,.band .sum,.band .links,.facts{animation:rise 1s var(--ease-out) both}
+.band h1{animation-delay:.1s}.band .sum{animation-delay:.2s}.band .links{animation-delay:.28s}.facts{animation-delay:.38s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
 @media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
  .js [data-r]{opacity:1;transform:none;transition:none}
- #view,.pc,.nextc,.g,.btn,.hero *,.band *,.facts{animation:none!important;transition:none!important}
+ #view,.pc,.nextc,.g,.btn,.hero *,.band *,.facts,.lb.on,.lb.on img{animation:none!important;transition:none!important}
 }
