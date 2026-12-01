@@ -1,0 +1,852 @@
+/*
+  Arya Vansh portfolio: main stylesheet.
+
+  Contents
+    1. Theme colours (dark is the default, light switches on html[data-theme=light])
+    2. Base: reset, body, links, images, highlight marks
+    3. Header / nav and the dark-light button
+    4. Home: hero, tags, project cards (the .pc cards, .c01 to .c07 sizes)
+    5. About page
+    6. Project pages: band (title area), facts, sections, gallery, next-project card
+    7. Footer
+    8. Image viewer (.lb) and small-screen rules
+
+  Fonts load from fonts.css. Animations live in motion.css.
+*/
+/* ---- 1. Theme colours ---- */
+:root {
+  --bg:#0d0d0e;
+  --s1:#171718;
+  --s2:#212123;
+  --line:#2a2a2d;
+  --text:#f3f1ea;
+  --muted:#96948d;
+  --soft:#c3c1ba;
+  --lime:#d4f27c;
+  --lime-f:#141414;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html[data-theme=light] {
+  --bg:#f5f2ea;
+  --s1:#fff;
+  --s2:#ebe7dc;
+  --line:#ddd8ca;
+  --text:#121212;
+  --muted:#6f6c63;
+  --soft:#46443d;
+  --lime:#c6ea5e;
+  --lime-f:#141414;
+  --shadow:0 24px 60px rgba(60,45,10,.14);
+}
+/* ---- 2. Base ---- */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    400 16px/1.6 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s, color .25s;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--lime);
+  color: #111;
+}
+mark,
+em {
+  background: var(--lime);
+  color: var(--lime-f);
+  padding: 0 .14em;
+  border-radius: .14em;
+  font-style: normal;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mono,
+.eyebrow,
+.kick,
+.pn,
+small,
+.k span {
+  font-family:
+    "DM Mono",
+    ui-monospace,
+    Menlo,
+    monospace;
+}
+/* ---- 3. Header / nav ---- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px clamp(18px, 4vw, 56px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.mark {
+  font: 700 19px "Space Grotesk";
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  display: block;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 25%, transparent);
+}
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav nav a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  color: var(--soft);
+  font-size: 15px;
+  transition: .15s;
+}
+.nav nav a:hover,
+.nav nav a.on {
+  background: var(--s2);
+  color: var(--text);
+}
+.tbtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-left: 6px;
+}
+.tbtn:hover {
+  background: var(--s2);
+}
+.tbtn svg,
+.btn svg,
+.go svg,
+.back svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btns,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 99px;
+  border: 1.5px solid var(--text);
+  font: 500 15px "Space Grotesk";
+  color: var(--text);
+  transition: .18s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn.pri {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn.ghost {
+  border-color: currentColor;
+  color: var(--pf);
+}
+/* ---- 4. Home hero ---- */
+.hero {
+  padding: clamp(48px, 9vw, 120px) clamp(18px, 4vw, 56px) 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px 56px;
+  align-items: end;
+}
+.eyebrow {
+  grid-column: 1/-1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(40px, 7.2vw, 104px)/.98 "Space Grotesk";
+  letter-spacing: -.045em;
+}
+.heroside p {
+  color: var(--muted);
+  font-size: 18px;
+  margin: 0 0 24px;
+  max-width: 430px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 clamp(18px, 4vw, 56px) 20px;
+}
+.tags span {
+  font: 400 13px "DM Mono", monospace;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+.tags.in {
+  padding: 0;
+}
+/* ---- Selected work grid ---- */
+.work {
+  padding: 64px clamp(18px, 4vw, 56px) 24px;
+}
+.wh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-bottom: 28px;
+}
+.wh h2 {
+  margin: 0;
+  font: 700 clamp(28px, 3.4vw, 44px)/1 "Space Grotesk";
+  letter-spacing: -.035em;
+}
+.wh span {
+  color: var(--muted);
+  font: 13px "DM Mono", monospace;
+}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+.pc {
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+}
+.pc:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+.c01 {
+  grid-column: span 7;
+}
+.c02 {
+  grid-column: span 5;
+}
+.c03 {
+  grid-column: span 5;
+}
+.c04 {
+  grid-column: span 7;
+}
+.c05 {
+  grid-column: span 7;
+}
+.c06 {
+  grid-column: span 5;
+}
+.pimg {
+  margin: 14px 14px 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #fff;
+}
+.pimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+.pc:hover .pimg img {
+  transform: scale(1.03);
+}
+.pbody {
+  padding: 22px 26px 28px;
+  position: relative;
+}
+.pn {
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.pbody h3 {
+  margin: 8px 60px 8px 0;
+  font: 700 clamp(24px, 2.4vw, 32px)/1.08 "Space Grotesk";
+  letter-spacing: -.03em;
+}
+.pbody p {
+  margin: 0 60px 0 0;
+  opacity: .8;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.go {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pf);
+  color: var(--pc);
+  display: grid;
+  place-items: center;
+  transition: .25s;
+}
+.pc:hover .go {
+  transform: rotate(45deg);
+}
+.statement {
+  padding: 70px clamp(18px, 4vw, 56px) 40px;
+}
+.statement p {
+  margin: 0;
+  max-width: 900px;
+  font: 500 clamp(22px, 2.6vw, 34px)/1.3 "Space Grotesk";
+  letter-spacing: -.025em;
+  color: var(--soft);
+}
+.band {
+  background: var(--pc);
+  color: var(--pf);
+  padding: 40px clamp(18px, 4vw, 56px) 120px;
+  position: relative;
+}
+.back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  opacity: .75;
+  margin-bottom: 44px;
+}
+.back:hover {
+  opacity: 1;
+}
+.kick {
+  font-size: 12.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .75;
+  margin-bottom: 16px;
+}
+.band h1 {
+  margin: 0;
+  font: 700 clamp(36px, 6vw, 84px)/1 "Space Grotesk";
+  letter-spacing: -.045em;
+  max-width: 1100px;
+}
+.band h1 em {
+  background: var(--pf);
+  color: var(--pc);
+}
+.sum {
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 24px 0 28px;
+  opacity: .85;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0;
+  margin-top: 48px;
+  border-top: 1.5px solid color-mix(in srgb, var(--pf) 35%, transparent);
+}
+.facts div {
+  padding: 16px 20px 0 0;
+}
+.fac
+ts small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-bottom: 4px;
+}
+.facts span {
+  font-size: 16px;
+  font-weight: 500;
+}
+.heroimg {
+  padding: 0 clamp(18px, 4vw, 56px);
+  margin-top: -84px;
+  position: relative;
+}
+.heroimg a {
+  display: block;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.heroimg img {
+  width: 100%;
+}
+.sec {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  padding: 56px clamp(18px, 4vw, 56px) 0;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.sec:first-of-type {
+  padding-top: 80px;
+}
+.sec .k {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+.sec .k span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.sec .k b {
+  font: 700 24px/1.1 "Space Grotesk";
+  letter-spacing: -.03em;
+  display: inline-block;
+  border-bottom: 3px solid var(--pc);
+  padding-bottom: 6px;
+}
+.sec .b {
+  max-width: 760px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.sec p {
+  margin: 0 0 16px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.sec h4 {
+  margin: 28px 0 8px;
+  font: 700 19px "Space Grotesk";
+  letter-spacing: -.02em;
+}
+.sec ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.sec li {
+  margin-bottom: 8px;
+}
+.sec li::marker {
+  color: var(--pc);
+}
+.big {
+  font: 700 clamp(24px, 2.8vw, 34px)/1.18 "Space Grotesk" !important;
+  letter-spacing: -.03em;
+  color: var(--text) !important;
+  margin: 0 0 22px !important;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 22px;
+}
+.stat {
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 18px;
+  padding: 20px;
+}
+.stat b {
+  display: block;
+  font: 700 40px/1 "Space Grotesk";
+  letter-spacing: -.04em;
+}
+.stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: .85;
+}
+.quote {
+  background: var(--s1);
+  border-radius: 18px;
+  padding: 22px 24px;
+  margin: 18px 0;
+  color: var(--text);
+  font-size: 18px;
+  border-left: 5px solid var(--pc);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.note {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+.note h5 {
+  margin: 0 0 8px;
+  font: 700 17px "Space Grotesk";
+  letter-spacing: -.02em;
+}
+.note p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  color: var(--soft);
+  margin: 0;
+}
+.steps li:before {
+  content: counter(s, decimal-leading-zero);
+  font: 13px "DM Mono", monospace;
+  color: var(--pf);
+  background: var(--pc);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  filter: saturate(1.1);
+}
+.steps b {
+  color: var(--text);
+  font-weight: 700;
+}
+.gal {
+  padding: 64px clamp(18px, 4vw, 56px) 56px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.gal h3 {
+  margin: 0 0 22px;
+  font: 700 clamp(24px, 2.6vw, 32px) "Space Grotesk";
+  letter-spacing: -.03em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.gal h3 small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.g {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.g.tall {
+  grid-template-columns: repeat(3, 1fr);
+}
+.g a {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  transition: .25s;
+  border: 1px solid var(--line);
+}
+.g a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.g img {
+  width: 100%;
+  height: auto;
+}
+.nextc {
+  display: block;
+  margin: 20px clamp(18px, 4vw, 56px) 0;
+  background: var(--pc);
+  color: var(--pf);
+  border-radius: 28px;
+  padding: 36px 34px;
+  position: relative;
+  transition: .3s;
+}
+.nextc:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.nextc small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .7;
+  margin-bottom: 8px;
+}
+.nextc b {
+  font: 700 clamp(28px, 4vw, 52px)/1.05 "Space Grotesk";
+  letter-spacing: -.04em;
+  display: block;
+  padding-right: 70px;
+}
+.nextc .go {
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: auto;
+  right: 30px;
+}
+.nextc:hover .go {
+  transform: translateY(-50%) rotate(45deg);
+}
+.hero.ab {
+  padding-bottom: 56px;
+}
+/* ---- 5. About page ---- */
+.abgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 0 clamp(18px, 4vw, 56px) 32px;
+}
+.abc {
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 30px;
+}
+.abc:nth-child(1) {
+  background: var(--lime);
+  color: var(--lime-f);
+  border-color: transparent;
+}
+.abc:nth-child(1) li b {
+  color: inherit;
+}
+.abc h3 {
+  margin: 0 0 14px;
+  font: 700 26px "Space Grotesk";
+  letter-spacing: -.03em;
+}
+.abc ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}
+.abc p {
+  margin: 0 0 18px;
+  color: var(--soft);
+  font-size: 17px;
+}
+.abc li b {
+  font-weight: 700;
+}
+/* ---- 7. Footer ---- */
+.end {
+  margin-top: 90px;
+  padding: 56px clamp(18px, 4vw, 56px) 36px;
+  border-top: 1px solid var(--line);
+}
+.end .big {
+  margin: 0 0 22px;
+  font: 700 clamp(40px, 8vw, 112px)/.95 "Space Grotesk";
+  letter-spacing: -.05em;
+}
+.end .small {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 48px;
+  color: var(--muted);
+  font: 13px "DM Mono", monospace;
+}
+/* ---- 8. Image viewer ---- */
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 8, .93);
+  z-index: 100;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: auto;
+  padding: 36px 20px;
+}
+.lb.on {
+  display: flex;
+}
+.lb img {
+  max-width: min(1400px, 100%);
+  height: auto;
+  background: #fff;
+  border-radius: 10px;
+}
+.lb button {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 99px;
+  padding: 9px 18px;
+  font: 500 14px "Space Grotesk";
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .c01,
+  .c02,
+  .c03,
+  .c04,
+  .c05,
+  .c06 {
+    grid-column: 1/-1;
+  }
+  .sec {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 40px;
+  }
+  .sec .k {
+    position: static;
+  }
+  .sec:first-of-type {
+    padding-top: 56px;
+  }
+  .grid2,
+  .abgrid {
+    grid-template-columns: 1fr;
+  }
+  .g,
+  .g.tall {
+    grid-template-columns: 1fr 1fr;
+  }
+  .band {
+    padding-bottom: 96px;
+  }
+  .heroimg {
+    margin-top: -64px;
+  }
+  .nav nav a:nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .g {
+    grid-template-columns: 1fr;
+  }
+  .g.tall {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pbody h3,
+  .pbody p {
+    margin-right: 0;
+  }
+  .go {
+    position: static;
+    margin-top: 16px;
+  }
+  .nextc b {
+    padding-right: 0;
+  }
+  .nextc .go {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.c07 {
+  grid-column: span 12;
+}
+.c07 .pimg {
+  aspect-ratio: 21/8;
+}
+@media (max-width: 900px) {
+  .c07 .pimg {
+    aspect-ratio: 16/9;
+  }
+}
+.c07 .pimg img {
+  object-position: 50% 22%;
+}
+.c07 .pimg {
+  aspect-ratio: 21/10;
+}
