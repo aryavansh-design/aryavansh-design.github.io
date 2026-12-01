@@ -73,6 +73,8 @@ window.addEventListener('scroll',function(){
     lastY=y;tick=false;
   });
 },{passive:true});
+// "Contact" in the nav scrolls to the footer contact buttons instead of changing page
+document.addEventListener('click',function(e){var c=e.target.closest('[data-contact]');if(!c)return;e.preventDefault();var f=document.getElementById('contact');if(f)f.scrollIntoView({behavior:'smooth',block:'end'})});
 window.addEventListener('hashchange',swap);
 swap();
 })();
